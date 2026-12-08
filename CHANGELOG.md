@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.2.6
 
 - nerves_system_br 1.35.3 -> 1.35.5 (Buildroot 2026.08.1 -> 2026.08.2,
   Erlang/OTP 29.1.3, fwup 1.17.2). CI and `.tool-versions` use the matching
