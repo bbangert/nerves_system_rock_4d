@@ -7,9 +7,16 @@
   RKNPU (0.9.8), Mali kbase (g29p1), MPP and RGA (1.3.13) drivers are the same
   versions as on 6.1, so libmali and librknnrt stay paired. The results in
   the README hardware table were measured on 6.1.
-- A trial boot of 6.12 on the board found no regression. Mali now gets
-  devfreq: the 6.12 SoC dtsi tags its GPU OPPs with `opp-supported-hw`,
-  where 6.1 rejected them all. Expected 6.12 boot-log errors: OP-TEE "api
+- A 6.12 trial build (same kernel and device tree as this branch; the branch
+  itself was not re-flashed) booted from UFS via A/B OTA and was validated
+  on the board: Home Assistant, Matter and aic8800 WiFi/BT firmware work,
+  every platform device bound on 6.1 is bound, cpufreq spans 408-2016 /
+  408-2208 MHz. The video/NPU benchmark matches the reComputer RK3576's 6.12
+  numbers within about 1%; there is no 6.1 reference on this board. Not
+  re-measured on 6.12: HDMI above 1080p and HDMI audio, ES8388, USB3/Type-C
+  DP, fans under load, WPA3, video encode, fresh-flash UFS image, rollback,
+  long soak. Mali now gets devfreq (`simple_ondemand`, 300-900 MHz): the
+  6.12 SoC dtsi tags its GPU OPPs with `opp-supported-hw`, where 6.1 rejected them all. Expected 6.12 boot-log errors: OP-TEE "api
   uid mismatch" (no BL32 in the loader), video encoder and DMC "failed to
   add opp table" (no usable OPP table in the SoC dtsi), PCIe "failed to
   initialize host" with no device fitted, all failing on 6.1 as well; and
