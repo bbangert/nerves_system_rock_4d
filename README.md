@@ -47,7 +47,10 @@ to be touched again. About 14.4 MiB of the NOR stays free.
 
 Rows marked *(upstream)* come from the v0.1.x SD-boot release and were not
 re-tested after the move to UFS. Everything else was measured on a ROCK 4D
-with this fork's UFS boot chain on 2026-11-08.
+with this fork's UFS boot chain on 2026-11-08, on the vendor 6.1 kernel
+(`rk-6.1-rkr7.2`). The 6.12 kernel has been built but not yet run on a board;
+its NPU (RKNPU 0.9.8), Mali kbase (g29p1), MPP and RGA (1.3.13) driver
+versions are the same as on 6.1, so the userspace libraries stay paired.
 
 | Feature | Status | Notes |
 | --- | --- | --- |
@@ -191,7 +194,7 @@ LBA 2-5); the backup GPT sits at the end of the module.
 ## Kernel
 
 The kernel source is [armbian/linux-rockchip](https://github.com/armbian/linux-rockchip)
-branch `rk-6.1-rkr7.2` (6.1.172; Rockchip BSP 6.1 + upstream-stable merges + Armbian
+branch `rk-6.12-rkr1.1` (6.12.81; Rockchip BSP 6.12 + upstream-stable merges + Armbian
 fixes), pinned by commit SHA in `nerves_defconfig` and fetched by Buildroot
 as a GitHub archive. Radxa's ROCK 4D device tree (`rk3576-rock-4d-spi`)
 is already in this tree. There are two board patches. `linux/0001`
@@ -205,7 +208,7 @@ Rockchip's RK3576 EVB). Without it, EDID reads corrupt and only fallback
 modes up to 1080p are offered.
 
 The configuration is the in-tree `rockchip_linux_defconfig` plus two
-fragments: `linux/rk3576.config` (Mali Bifrost; rkr7.2 no longer enables it in the defconfig) and `linux/nerves.config`
+fragments: `linux/rk3576.config` (Mali Bifrost; the vendor defconfig does not enable it) and `linux/nerves.config`
 (Nerves requirements and board deltas, documented inline). One board
 delta worth knowing about: `CONFIG_REALTEK_PHY` for the RTL8211F, which
 the vendor defconfig lacks.
