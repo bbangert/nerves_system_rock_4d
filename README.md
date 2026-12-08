@@ -48,9 +48,13 @@ to be touched again. About 14.4 MiB of the NOR stays free.
 Rows marked *(upstream)* come from the v0.1.x SD-boot release and were not
 re-tested after the move to UFS. Everything else was measured on a ROCK 4D
 with this fork's UFS boot chain on 2026-11-08, on the vendor 6.1 kernel
-(`rk-6.1-rkr7.2`). The 6.12 kernel has been built but not yet run on a board;
-its NPU (RKNPU 0.9.8), Mali kbase (g29p1), MPP and RGA (1.3.13) driver
-versions are the same as on 6.1, so the userspace libraries stay paired.
+(`rk-6.1-rkr7.2`). The 6.12 kernel was trial-booted on this board with no
+regression in its boot log against 6.1; the table has not been re-measured
+on it. Its NPU (RKNPU 0.9.8), Mali kbase (g29p1), MPP and RGA (1.3.13)
+driver versions are the same as on 6.1, so the userspace libraries stay
+paired. One gain: the 6.12 SoC dtsi tags the GPU OPPs with
+`opp-supported-hw`, so Mali gets devfreq (300-900 MHz), which 6.1 rejected
+("no supported OPPs").
 
 | Feature | Status | Notes |
 | --- | --- | --- |
@@ -212,6 +216,15 @@ fragments: `linux/rk3576.config` (Mali Bifrost; the vendor defconfig does not en
 (Nerves requirements and board deltas, documented inline). One board
 delta worth knowing about: `CONFIG_REALTEK_PHY` for the RTL8211F, which
 the vendor defconfig lacks.
+
+Expected 6.12 boot-log errors, none a fault: `optee` "api uid mismatch" (the
+loader carries no OP-TEE, only BL31); `mpp_rkvenc2` "failed to init opp info"
+(the SoC dtsi gives the encoder no OPP table, so it runs at its fixed clock);
+`rockchip-dmc` "failed to add opp table" (the SoC DMC table lacks
+`rockchip,supported-hw`, so DDR stays at the loader's rate, as on 6.1);
+`rockchip-cpufreq` "failed to get cpu0 clk" (a probe deferral; it binds once
+the SCMI clocks are up); `rk-pcie` "PCIe Link Fail" and "failed to initialize
+host" with nothing on the FPC connector (6.1 fails the link the same way).
 
 Mainline support for the ROCK 4D is improving: the dts landed in 6.15,
 ethernet/PCIe/USB/HDMI-audio/UFS were complete around 6.17, and mainline
