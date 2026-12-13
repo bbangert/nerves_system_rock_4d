@@ -1,5 +1,40 @@
 # Changelog
 
+## v0.4.0
+
+- nerves_system_br 1.35.5 -> 1.36.1 (Buildroot 2026.08.2 -> 2026.11,
+  Erlang/OTP 29.1.3 -> 29.2). CI and `.tool-versions` use the matching host
+  OTP 29.2 and Elixir 1.20.5. Not built yet; checked against the 2026.11
+  sources: every `BR2_` symbol in `nerves_defconfig` still exists, none is in
+  `Config.in.legacy`, and the defconfig resolves to the same options, so it
+  needs no change. The kernel and U-Boot pins, the rkbin make options and the
+  external toolchain (15.3.1) are unchanged. Host tools U-Boot's build uses
+  move: swig 4.1.1 -> 4.5.1 (U-Boot v2027.01-rc1's pylibfdt already has the
+  fix for swig 4.5 dropping the Python 2 macros), setuptools 80.9.0 -> 84.2.1
+  (no `pkg_resources` in v2027.01-rc1, so the new binman workaround option is
+  not needed), pyelftools 0.32 -> 0.33. libopenssl goes 3.6.5 -> 3.5.10 (Buildroot returned
+  to the 3.5 series).
+- librknnrt 2.3.2 -> 2.5.0. The library needs the same shared libraries
+  and glibc/libstdc++ symbol versions as 2.3.2. The SDK recommends RKNPU
+  driver >= 0.9.8, the version the vendor kernel ships. `rknn_init_extend`
+  gains a `user_key` pointer (for encrypted models) taken from `reserved`, so
+  the struct grows by 8 bytes: applications must be rebuilt against the new
+  header and zero the struct. The SDK's version table lets a runtime load
+  models up to its own version, so models converted with toolkit 2.3.x should
+  still load (not tried), while models converted with toolkit 2.5.0 need
+  this runtime. The README NPU numbers were measured on 2.3.2.
+- aic8800 driver `e9e43ed` -> `5a7b23b5` (radxa-pkg main, 2026-12-09). New
+  upstream patches: a 6.12 build guard (the `set_monitor_channel` signature
+  changed in 6.12.101; this kernel is 6.12.81 and keeps the old one), more USB
+  IDs, an AIC8800DC fix (not this board's chip), a 7.4 build guard and a
+  firmware open through init's filesystem (only on kernels that have
+  `scoped_with_init_fs`). Patches are renumbered to the new upstream order;
+  the fork-local ones are now 0035-0037. `0037` removes the one live
+  `trace_printk` in `aic8800_fdrv`: its `__trace_printk_fmt` section is what
+  makes the kernel print the "DEBUG kernel" notice at module load, and the
+  rebuilt module has no such section. All three USB modules build against the
+  vendor 6.12.81 tree with this system's kernel config; they were not loaded.
+
 ## v0.3.0
 
 - Kernel moved from the vendor 6.1 line (`rk-6.1-rkr7.2`, 6.1.172) to the
