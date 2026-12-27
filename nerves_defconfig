@@ -72,14 +72,15 @@ BR2_PACKAGE_WPA_SUPPLICANT_CTRL_IFACE=y
 # BR2_TARGET_ROOTFS_TAR is not set
 BR2_PACKAGE_HOST_KMOD_XZ=y
 # Mainline U-Boot for the onboard SPI NOR (flashed once over maskrom, see
-# uboot/README.md). v2027.01-rc1 rather than v2026.10: it is the first tag
+# uboot/README.md). v2027.01-rc5 rather than v2026.10: v2027.01-rc1 is the first tag
 # whose rock-4d defconfig enables SPI_FLASH_XMC (V1.12 boards ship an XMC
 # NOR; without it SPL cannot load U-Boot proper), and the tag the UFS env
-# config was proven against.
+# config was proven against. rc5's rock-4d defconfig, rk3576_common.h and
+# env/scsi.c are identical to rc1's.
 BR2_TARGET_UBOOT=y
 BR2_TARGET_UBOOT_BUILD_SYSTEM_KCONFIG=y
 BR2_TARGET_UBOOT_CUSTOM_TARBALL=y
-BR2_TARGET_UBOOT_CUSTOM_TARBALL_LOCATION="https://github.com/u-boot/u-boot/archive/refs/tags/v2027.01-rc1.tar.gz"
+BR2_TARGET_UBOOT_CUSTOM_TARBALL_LOCATION="https://github.com/u-boot/u-boot/archive/refs/tags/v2027.01-rc5.tar.gz"
 BR2_TARGET_UBOOT_BOARD_DEFCONFIG="rock-4d-rk3576"
 BR2_TARGET_UBOOT_CONFIG_FRAGMENT_FILES="${NERVES_DEFCONFIG_DIR}/uboot/ufs.fragment"
 BR2_TARGET_UBOOT_NEEDS_DTC=y
