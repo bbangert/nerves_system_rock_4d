@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+Dependency refresh; nothing here has been built or booted.
+
+- Kernel `armbian/linux-rockchip` `rk-6.12-rkr1.1` `996d724` -> `5997adef4f9ed1b3ecff983c841c9d19689999b7`
+  (2026-12-25, still 6.12.81). The three board patches apply unchanged. The
+  range touches this board only through the shared HDMI/VOP2 colour-format
+  sync fix (`dw-hdmi-qp.c`, `rockchip_drm_vop2.c`); the rest is reComputer and
+  DshanPi device trees, camera/touch/audio drivers and the pcf8563 RTC.
+- U-Boot v2027.01-rc1 -> v2027.01-rc5 (v2027.01 is not tagged yet). The only
+  RK3576 change is the clock driver probing after bind in SPL.
+- rkbin BL31 v1.24 -> v1.25. DDR v1.13 is still the latest.
+- aic8800 `5a7b23b5` -> `d0b8883` (packaging-only upstream changes).
+- `mix.lock`: earmark_parser 1.4.46 -> 1.4.49.
+- U-Boot and BL31 reach a board only through a fresh flash or
+  `rock4d-bootloader update`, not OTA.
+
 ## v0.4.0
 
 - nerves_system_br 1.35.5 -> 1.36.1 (Buildroot 2026.08.2 -> 2026.11,
