@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.4.1
 
-Dependency refresh; nothing here has been built or booted.
+Dependency refresh. Built in CI (a full Buildroot build) but not booted on a
+board.
 
 - Kernel `armbian/linux-rockchip` `rk-6.12-rkr1.1` `996d724` -> `5997adef4f9ed1b3ecff983c841c9d19689999b7`
   (2026-12-25, still 6.12.81). The three board patches apply unchanged. The
@@ -14,8 +15,8 @@ Dependency refresh; nothing here has been built or booted.
 - rkbin BL31 v1.24 -> v1.25. DDR v1.13 is still the latest.
 - aic8800 `5a7b23b5` -> `d0b8883` (packaging-only upstream changes).
 - `mix.lock`: earmark_parser 1.4.46 -> 1.4.49.
-- U-Boot and BL31 reach a board only through a fresh flash or
-  `rock4d-bootloader update`, not OTA.
+- U-Boot v2027.01-rc5 and BL31 v1.25 reach a board only through a fresh flash
+  or `rock4d-bootloader update`, not OTA, and have not been booted.
 
 ## v0.4.0
 
